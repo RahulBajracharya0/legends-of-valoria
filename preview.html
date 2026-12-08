@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="050812" />
+  <title>Valoria Model Preview</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #050812; color: #eaf2ff; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .panel {
+      position: fixed; top: 18px; left: 18px; z-index: 2; width: min(340px, calc(100vw - 36px));
+      padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(68, 221, 255, .35);
+      background: rgba(8, 14, 26, .8); backdrop-filter: blur(9px); box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    }
+    .kicker { font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: #44ddff; }
+    h1 { margin: 6px 0 2px; font-size: 22px; letter-spacing: .5px; }
+    .title { margin: 0 0 12px; font-size: 13px; color: #9fb3d1; }
+    .lore { margin: 0 0 14px; font-size: 12px; line-height: 1.5; color: #c3d2e8; }
+    label { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #8aa0bf; }
+    select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(68, 221, 255, .4);
+      background: #0b1220; color: #eaf2ff; font: inherit; font-size: 14px; outline: none;
+    }
+    select:focus { border-color: #44ddff; box-shadow: 0 0 0 2px rgba(68, 221, 255, .2); }
+    .palette { display: flex; gap: 8px; margin-top: 14px; }
+    .swatch { width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .18); }
+    .swatch-label { font-size: 10px; color: #8aa0bf; margin-top: 6px; letter-spacing: .4px; }
+    .hint {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 2;
+      font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #7e93b1;
+      background: rgba(8, 14, 26, .72); border: 1px solid rgba(68, 221, 255, .18);
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    }
+    .hint a { color: #44ddff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <canvas id="preview-canvas"></canvas>
+  <section class="panel">
+    <div class="kicker">Legends of Valoria</div>
+    <h1 id="hero-name">Aeris</h1>
+    <p class="title" id="hero-title">The Skybound Blade</p>
+    <p class="lore" id="hero-lore"></p>
+    <label for="hero-select">Model</label>
+    <select id="hero-select"></select>
+    <div class="palette" id="hero-palette"></div>
+  </section>
+  <div class="hint">Drag to orbit · Scroll to zoom · <a href="./index.html">Back to game</a></div>
+  <script type="module" src="/src/preview.js"></script>
+</body>
+</html>
